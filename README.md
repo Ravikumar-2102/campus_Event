@@ -13,7 +13,7 @@ A medium-level Web Technology mini project for managing college events.
 - Dashboard statistics and seat count
 - Browser localStorage persistence (works without a backend)
 - Supabase starter SQL schema
-
+### project link https://ravikumar-2102.github.io/campus_Event/
 ## Run locally
 
 1. Extract `Campus_Event_Hub.zip`.
