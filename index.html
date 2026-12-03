@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Campus Event Hub - discover and register for campus events." />
+  <title>Campus Event Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">✦</span><span>campus<span class="brand-light">hub</span></span></a>
+      <p class="side-label">WORKSPACE</p>
+      <button class="nav-link active" data-view="discover"><span>⌂</span> Discover events</button>
+      <button class="nav-link" data-view="my-events"><span>▣</span> My registrations <b id="myCount">0</b></button>
+      <button class="nav-link" data-view="admin"><span>＋</span> Manage events</button>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span class="help-icon">✧</span><strong>Make campus<br>memorable.</strong><p>Find your next<br>great experience.</p></div>
+        <div class="profile-mini"><div class="avatar">S</div><div><strong>Student account</strong><small>Campus member</small></div><span class="online-dot"></span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">✦</span> campus<span class="brand-light">hub</span></div>
+        <div class="breadcrumb">Campus / <strong id="crumb">Discover</strong></div>
+        <div class="top-actions"><span class="today-pill"><span class="live-dot"></span> CAMPUS LIFE, LIVE</span><button class="avatar top-avatar" title="Student profile">S</button></div>
+      </header>
+
+      <section id="discoverView" class="view">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow"><span class="spark">✦</span> YOUR CAMPUS, YOUR MOMENT</span>
+            <h1>Something great<br>is <em>happening.</em></h1>
+            <p>Discover events, meet new people, and make the most of your campus experience.</p>
+            <button class="primary-btn" id="exploreBtn">Explore events <span>↘</span></button>
+          </div>
+          <div class="hero-art">
+            <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+            <div class="art-star star-one">✳</div><div class="art-star star-two">✦</div>
+            <div class="ticket-card"><span class="ticket-top">CAMPUS PASS · 2026</span><div class="ticket-symbol">✦</div><strong>MAKE<br>IT COUNT.</strong><div class="ticket-bottom"><span>LEARN · CREATE · CONNECT</span><span>NO. 026</span></div></div>
+            <div class="floating-note">✧ Find your people</div>
+          </div>
+        </div>
+
+        <div class="section-heading" id="eventSection">
+          <div><span class="eyebrow muted">WHAT'S ON</span><h2>Explore events</h2><p class="section-subtitle">A little something for every curious mind.</p></div>
+          <span class="result-count" id="resultCount">0 EVENTS</span>
+        </div>
+
+        <div class="toolbar">
+          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search events, clubs, topics..." /></label>
+          <select id="categoryFilter" aria-label="Filter by category"><option value="All">All categories</option><option>Technology</option><option>Culture</option><option>Sports</option><option>Workshop</option><option>Business</option></select>
+          <select id="sortFilter" aria-label="Sort events"><option value="date">Upcoming first</option><option value="name">Name A–Z</option></select>
+        </div>
+        <div id="eventGrid" class="event-grid"></div>
+        <div id="emptyState" class="empty-state hidden"><div>✧</div><h3>No events found</h3><p>Try another search or category.</p><button class="text-btn" id="clearFilters">Clear filters</button></div>
+      </section>
+
+      <section id="myEventsView" class="view hidden">
+        <div class="page-intro"><span class="eyebrow muted">YOUR CAMPUS CALENDAR</span><h1>My <em>registrations.</em></h1><p>All the events you've signed up for, in one place.</p></div>
+        <div id="registrationList" class="registration-list"></div>
+      </section>
+
+      <section id="adminView" class="view hidden">
+        <div class="page-intro admin-intro"><div><span class="eyebrow muted">ORGANIZER WORKSPACE</span><h1>Manage <em>events.</em></h1><p>Create events and keep your campus community in the loop.</p></div><button class="primary-btn" id="addEventBtn">＋ Create event</button></div>
+        <div class="stats-row"><div class="stat-card"><span>TOTAL EVENTS</span><strong id="statEvents">0</strong></div><div class="stat-card"><span>REGISTRATIONS</span><strong id="statRegistrations">0</strong></div><div class="stat-card"><span>UPCOMING</span><strong id="statUpcoming">0</strong></div></div>
+        <div class="table-card"><div class="table-heading"><h3>Event overview</h3><span>DEMO ADMIN MODE</span></div><div class="table-wrap"><table><thead><tr><th>EVENT</th><th>DATE</th><th>CATEGORY</th><th>CAPACITY</th><th>ACTIONS</th></tr></thead><tbody id="adminTable"></tbody></table></div></div>
+        <p class="admin-note">This starter project uses browser storage for its demo. Connect Supabase using the instructions in README.md for shared online data and real student accounts.</p>
+      </section>
+      <footer><span>✦ campus<span class="brand-light">hub</span></span><span>Made for campus communities · 2026</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="registerModal">
+    <div class="modal">
+      <button class="modal-close" data-close="registerModal">×</button>
+      <span class="eyebrow muted">SAVE YOUR SPOT</span><h2>Join the <em>experience.</em></h2>
+      <p id="registerEventName" class="modal-event-name"></p>
+      <form id="registerForm">
+        <input type="hidden" id="registerEventId">
+        <label>Your full name<input id="studentName" required placeholder="e.g. Asha Kumar"></label>
+        <label>College email<input id="studentEmail" type="email" required placeholder="you@college.edu"></label>
+        <label>Department<input id="studentDept" required placeholder="e.g. Computer Science"></label>
+        <button class="primary-btn full-btn" type="submit">Confirm registration <span>↗</span></button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="eventModal">
+    <div class="modal">
+      <button class="modal-close" data-close="eventModal">×</button>
+      <span class="eyebrow muted">EVENT DETAILS</span><h2 id="eventModalTitle">Create <em>event.</em></h2>
+      <form id="eventForm">
+        <input type="hidden" id="editEventId">
+        <label>Event name<input id="eventName" required placeholder="e.g. Buildathon 2026"></label>
+        <div class="form-row"><label>Category<select id="eventCategory"><option>Technology</option><option>Culture</option><option>Sports</option><option>Workshop</option><option>Business</option></select></label><label>Event date<input id="eventDate" type="date" required></label></div>
+        <div class="form-row"><label>Start time<input id="eventTime" type="time" required value="10:00"></label><label>Seats available<input id="eventCapacity" type="number" min="1" required value="100"></label></div>
+        <label>Venue<input id="eventVenue" required placeholder="e.g. Main Auditorium"></label>
+        <label>Short description<textarea id="eventDescription" rows="3" required placeholder="What can students expect?"></textarea></label>
+        <label>Organizer<input id="eventOrganizer" required placeholder="e.g. Coding Club"></label>
+        <button class="primary-btn full-btn" type="submit">Save event <span>↗</span></button>
+      </form>
+    </div>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
